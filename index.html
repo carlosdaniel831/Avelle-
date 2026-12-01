@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#493b35">
+  <meta name="description" content="Avelle — moda e acessórios para o público jovem. Seu estilo, do seu jeito.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Avelle — Seu estilo, do seu jeito">
+  <meta property="og:description" content="Roupas e acessórios para criar seu próprio estilo.">
+  <title>Avelle — Seu estilo, do seu jeito</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/melhorias.css">
+</head>
+<body>
+<button class="skip-link" data-action="skip">Pular para o conteúdo</button>
+<noscript><p class="status-banner">Ative o JavaScript para usar a loja.</p></noscript>
+<div class="announcement">Moda com preço leve · use o cupom FEIRA10</div>
+
+<header class="header" id="siteHeader">
+  <nav class="nav" aria-label="Principal">
+    <button class="icon-btn menu-btn" id="menuBtn" data-action="menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <a class="logo" href="#inicio">AVELLE<small>MODA &amp; ACESSÓRIOS</small></a>
+    <div class="links" id="navLinks">
+      <a href="#inicio" data-nav="inicio" class="nav-link">Início</a>
+      <a href="#roupas" data-nav="roupas" class="nav-link">Roupas</a>
+      <a href="#acessorios" data-nav="acessorios" class="nav-link">Acessórios</a>
+      <a href="#sobre" data-nav="sobre" class="nav-link">Sobre nós</a>
+      <a href="#compras" data-nav="compras" class="nav-link">Minhas compras</a>
+      <a href="#favoritos" data-nav="favoritos" class="nav-link">♡ Favoritos <span id="favCount"></span></a>
+    </div>
+    <div class="nav-actions">
+      <a class="icon-btn" id="accountLink" href="#conta" aria-label="Minha conta" title="Minha conta">
+        <svg class="user-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.4-5.5 7-5.5s6.2 1.7 7 5.5"/></svg>
+      </a>
+      <button class="icon-btn cart-button" id="cartOpen" data-action="open-cart" aria-label="Abrir sacola" title="Abrir sacola">
+        <svg class="bag-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l1 12h-15l1-12Z"/><path d="M9 9V6.8a3 3 0 0 1 6 0V9"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="status-banner" id="statusBanner" role="alert" hidden></div>
+
+<main id="appMain" tabindex="-1">
+  <!-- INÍCIO -->
+  <div class="page" data-view="inicio">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Nova coleção · essencial</div>
+        <h1>Seu estilo,<br>do seu jeito.</h1>
+        <p>Peças versáteis, acessórios cheios de personalidade e preços que fazem sentido. Descubra a seleção Avelle.</p>
+        <a class="btn" href="#colecao">Explorar coleção <span>→</span></a>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Pessoa com sacolas de compras">
+        <div class="hero-label">Vista sua essência.</div>
+      </div>
+    </section>
+    <div class="benefits">
+      <div class="benefit"><span class="benefit-icon" aria-hidden="true">✧</span><div><b>Preço acessível</b><span>Estilo sem pesar no bolso</span></div></div>
+      <div class="benefit"><span class="benefit-icon" aria-hidden="true">♡</span><div><b>Escolhas com carinho</b><span>Uma seleção para o dia a dia</span></div></div>
+      <div class="benefit"><span class="benefit-icon" aria-hidden="true">▱</span><div><b>Compra descomplicada</b><span>Monte sua sacola em poucos cliques</span></div></div>
+    </div>
+    <section class="section home-trending">
+      <div class="section-head"><div class="eyebrow">O que está em alta</div><h2>Seu próximo look começa aqui.</h2><p>Uma seleção de peças com atitude para misturar do seu jeito.</p></div>
+      <div class="grid" id="homeTrendingGrid"></div>
+      <div style="text-align:center;margin-top:30px"><a class="btn" href="#colecao">Ver toda a coleção →</a></div>
+    </section>
+    <section class="promo"><div class="eyebrow">Avelle é para você</div><h2>Mais estilo. Menos gasto.</h2><p>Descubra combinações que valorizam sua personalidade.</p><a class="btn" href="#colecao">Ver produtos →</a></section>
+    <div class="section">
+      <div class="section-head"><div class="eyebrow">Conheça a Avelle</div><h2>Moda que combina com você</h2><p>Explore nossa seleção de roupas e acessórios com preços acessíveis.</p></div>
+      <div class="category-cards">
+        <a class="category-card" href="#roupas"><span>01 / COLEÇÃO</span><strong>Roupas</strong><em>Descobrir coleção →</em></a>
+        <a class="category-card alt" href="#acessorios"><span>02 / DETALHES</span><strong>Acessórios</strong><em>Descobrir coleção →</em></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATÁLOGO -->
+  <div class="page" data-view="catalogo">
+    <section class="section">
+      <div class="section-head"><div class="eyebrow">Avelle · coleção</div><h2 id="catalogTitle">Coleção</h2><p id="catalogSubtitle"></p></div>
+      <div class="toolbar">
+        <div class="filters">
+          <a class="filter" href="#colecao" data-filter="colecao">Todos</a>
+          <a class="filter" href="#roupas" data-filter="roupas">Roupas</a>
+          <a class="filter" href="#acessorios" data-filter="acessorios">Acessórios</a>
+        </div>
+        <div class="tools-right">
+          <input class="search" id="search" type="search" placeholder="Buscar produto..." aria-label="Buscar produto">
+          <select class="sort" id="sizeFilter" aria-label="Filtrar por tamanho"><option value="">Todos os tamanhos</option><option>P</option><option>M</option><option>G</option><option>GG</option></select>
+          <select class="sort" id="sort" aria-label="Ordenar produtos"><option value="featured">Em destaque</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="name">Nome A–Z</option></select>
+        </div>
+      </div>
+      <div class="toolbar-extra">
+        <label><input type="checkbox" id="onlySale"> Em promoção</label>
+        <label><input type="checkbox" id="onlyStock"> Só disponíveis</label>
+        <button type="button" class="link-button" data-action="clear-filters">Limpar filtros</button>
+        <span class="result-count" id="resultCount" aria-live="polite"></span>
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+  </div>
+
+  <!-- SOBRE -->
+  <div class="page" data-view="sobre">
+    <section class="section about">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Seleção de roupas em tons neutros">
+      <div>
+        <div class="eyebrow">Nossa essência</div><h2>Moda acessível, atitude autêntica.</h2>
+        <p>A Avelle nasceu com uma ideia simples: todo mundo merece encontrar peças bonitas, versáteis e com preços acessíveis. Nossa loja reúne roupas e acessórios para acompanhar diferentes momentos e estilos.</p>
+        <p><strong>Nosso compromisso:</strong> oferecer uma experiência prática, acolhedora e transparente.</p>
+        <p>Somos uma marca fictícia criada para a Feira das Profissões, com o objetivo de apresentar na prática o trabalho de uma equipe de comércio eletrônico.</p>
+        <a class="btn" href="#colecao">Conhecer produtos →</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- PRODUTO -->
+  <div class="page" data-view="produto"><section class="product-detail-page" id="productDetailPage"></section></div>
+
+  <!-- FAVORITOS -->
+  <div class="page" data-view="favoritos">
+    <section class="section"><div class="section-head"><div class="eyebrow">Sua seleção</div><h2>Peças que você curtiu</h2><p>Salve seus achados e volte quando quiser.</p></div><div class="grid" id="favoritesGrid"></div></section>
+  </div>
+
+  <!-- COMPRAS -->
+  <div class="page" data-view="compras">
+    <section class="section purchases-page"><div class="section-head"><div class="eyebrow">Avelle · sua conta</div><h2>Minhas compras</h2><p>Acompanhe o andamento dos seus pedidos.</p></div><div id="sessionNote" class="session-note"></div><div id="purchaseList" class="purchase-list" aria-live="polite"></div></section>
+  </div>
+
+  <!-- CONTA -->
+  <div class="page" data-view="conta">
+    <section class="section"><div class="section-head"><div class="eyebrow">Avelle · acesso</div><h2>Minha conta</h2></div><div id="accountContent"></div></section>
+  </div>
+
+  <!-- PRIVACIDADE -->
+  <div class="page" data-view="privacidade">
+    <section class="section">
+      <div class="section-head"><div class="eyebrow">Transparência</div><h2>Privacidade</h2></div>
+      <div class="prose">
+        <p>A Avelle é um projeto escolar de demonstração. Não há cobrança, venda ou entrega real. <strong>Use dados fictícios.</strong></p>
+        <h3>O que fica no seu aparelho</h3>
+        <p>Sacola, favoritos e, no modo demonstração, o catálogo e os pedidos ficam no armazenamento do navegador. Limpar os dados do site apaga essas informações.</p>
+        <h3>O que vai para o banco de dados</h3>
+        <p>Quando a loja está conectada ao Supabase, cada pedido guarda os produtos, valores, forma de pagamento escolhida, primeiro nome, cidade e estado. E-mail do formulário, telefone, rua e CEP não são gravados no pedido. Ao criar uma conta, são guardados seu nome e e-mail; a senha é tratada pelo serviço de autenticação do Supabase.</p>
+        <h3>Serviços externos</h3>
+        <p>As fontes vêm do Google Fonts e as fotografias do Unsplash. Ao digitar o CEP, ele é consultado no serviço ViaCEP para preencher o endereço.</p>
+        <h3>Exclusão de dados</h3>
+        <p>Peça à equipe do projeto, presencialmente na feira, a exclusão da sua conta e dos seus pedidos.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ADMIN -->
+  <div class="page" data-view="admin">
+    <div class="admin-locked" id="adminLocked" hidden>
+      <div class="eyebrow">Área restrita</div><h2>Acesso da administração</h2>
+      <p class="admin-note" style="margin:0 auto 22px">Entre com uma conta de administrador para gerenciar a loja.</p>
+      <a class="btn" href="#conta">Entrar</a>
+    </div>
+    <section class="admin-wrap" id="adminPanel" hidden>
+      <div class="admin-heading"><div><div class="eyebrow">Avelle · gestão da loja</div><h2>Painel administrativo</h2><p class="admin-note" id="adminIntro"></p></div><span class="admin-pill" id="adminMode"></span></div>
+      <div class="admin-kpis" id="adminKpis"></div>
+      <div class="admin-layout">
+        <section class="admin-panel">
+          <h3 id="adminFormTitle">Cadastrar produto</h3>
+          <form class="admin-form" id="adminProductForm">
+            <input type="hidden" id="adminProductId">
+            <label>Nome do produto<input id="adminName" maxlength="70" required placeholder="Ex.: Blusa de linho"></label>
+            <label>Categoria<select id="adminCategory"><option>Roupas</option><option>Acessórios</option></select></label>
+            <div class="row-two">
+              <label>Preço de venda (R$)<input id="adminPrice" type="number" min="0.01" max="99999" step="0.01" required placeholder="39,90"></label>
+              <label>Preço anterior (R$)<input id="adminOldPrice" type="number" min="0" max="99999" step="0.01" placeholder="49,90"></label>
+            </div>
+            <div class="row-two">
+              <label>Estoque<input id="adminStock" type="number" min="0" max="100000" step="1" required value="10"></label>
+              <label>Etiqueta<input id="adminTag" maxlength="24" placeholder="Novidade"></label>
+            </div>
+            <label>Tamanhos <small>(separados por vírgula; vazio se não houver)</small><input id="adminSizes" maxlength="60" placeholder="P, M, G, GG"></label>
+            <label>Cores<input id="adminColors" maxlength="120" placeholder="Areia, Preto"></label>
+            <label>Link da fotografia (URL)<input id="adminImage" type="url" maxlength="500" placeholder="https://..."></label>
+            <label>Descrição<textarea id="adminDescription" maxlength="240" placeholder="Descreva o produto..."></textarea></label>
+            <label class="check"><input type="checkbox" id="adminActive" checked> Visível na loja</label>
+            <p class="form-error" id="adminError" role="alert"></p>
+            <div class="admin-form-actions"><button type="submit" id="adminSaveBtn">Salvar produto</button><button type="button" class="secondary" data-action="admin-reset-form">Limpar</button></div>
+          </form>
+        </section>
+        <section class="admin-panel">
+          <h3>Estoque e catálogo</h3>
+          <div class="admin-toolbar"><input id="adminSearch" type="search" placeholder="Buscar produto..." aria-label="Buscar no estoque"><button type="button" class="secondary" data-action="admin-export">Exportar catálogo</button></div>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Produto</th><th>Preço</th><th>Estoque</th><th>Ações</th></tr></thead><tbody id="adminProductRows"></tbody></table></div>
+        </section>
+      </div>
+      <div class="admin-two">
+        <section class="admin-panel"><h3>Mais vendidos</h3><div id="adminTop"></div></section>
+        <section class="admin-panel"><h3>Estoque baixo</h3><div id="adminLow" class="admin-sales-list"></div></section>
+      </div>
+      <section class="admin-panel admin-sales">
+        <div class="admin-toolbar"><h3>Pedidos</h3><button type="button" class="secondary" data-action="admin-export-orders">Exportar pedidos (CSV)</button></div>
+        <div id="adminOrders" class="admin-sales-list"></div>
+      </section>
+      <section class="admin-panel admin-sales" id="adminCustomersPanel"><h3>Clientes cadastrados</h3><div id="adminCustomers" class="admin-sales-list"></div></section>
+      <p style="margin-top:18px" id="adminResetWrap"><button type="button" class="link-button admin-note" data-action="admin-reset-demo">Restaurar dados de demonstração</button></p>
+    </section>
+  </div>
+
+  <!-- 404 -->
+  <div class="page" data-view="nao-encontrado">
+    <div class="admin-locked"><div class="eyebrow">Erro 404</div><h2>Página não encontrada</h2><p class="admin-note" style="margin:0 auto 22px">O endereço pode ter mudado.</p><a class="btn" href="#inicio">Voltar ao início</a></div>
+  </div>
+</main>
+
+<footer class="footer" id="siteFooter">
+  <div class="footer-inner">
+    <div><a class="logo" href="#inicio">AVELLE<small>MODA &amp; ACESSÓRIOS</small></a><p>Seu estilo, do seu jeito.<br>Moda acessível para expressar quem você é.<br>Fotografias ilustrativas: <a href="https://unsplash.com/pt-br" target="_blank" rel="noopener noreferrer">Unsplash</a>.</p></div>
+    <div><h4>Navegação</h4><a href="#inicio">Início</a><br><a href="#roupas">Roupas</a><br><a href="#acessorios">Acessórios</a><br><a href="#sobre">Nossa marca</a><br><a href="#admin" class="admin-access">Painel administrativo</a></div>
+    <div><h4>Atendimento</h4><p>Projeto demonstrativo da Feira das Profissões.<br>Consulte nossa equipe para informações.</p><button type="button" class="link-button" data-action="size-guide">Guia de tamanhos</button><br><a href="#privacidade">Privacidade</a><br><button type="button" class="link-button" data-action="share">Compartilhar loja</button></div>
+  </div>
+  <div class="copyright">© 2026 Avelle. Loja demonstrativa: nenhum pagamento é cobrado e nenhum produto é enviado.</div>
+</footer>
+
+<div class="overlay" id="cartOverlay">
+  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="drawer-head"><h3 id="cartTitle">Sua sacola</h3><button class="close" data-action="close-overlay" aria-label="Fechar">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-bottom">
+      <div class="free-shipping" id="freeShipping"></div>
+      <div class="subtotal"><span>Subtotal</span><span id="cartSubtotal"></span></div>
+      <div class="shipping"><span>Entrega</span><span id="cartShipping"></span></div>
+      <div class="total"><span>Total</span><span id="cartTotal"></span></div>
+      <button class="checkout" id="checkoutBtn" data-action="checkout" disabled>Continuar para finalizar</button>
+      <p class="cart-note">Loja demonstrativa: nenhum pagamento será cobrado e nenhum produto será enviado.</p>
+    </div>
+  </div>
+</div>
+<div class="modal-wrap" id="checkoutModal"><div class="modal" role="dialog" aria-modal="true" aria-label="Finalizar pedido"><button class="close" data-action="close-overlay" aria-label="Fechar">×</button><div id="checkoutContent"></div></div></div>
+<div class="modal-wrap" id="infoModal"><div class="modal" role="dialog" aria-modal="true" aria-label="Informações"><button class="close" data-action="close-overlay" aria-label="Fechar">×</button><div id="infoContent"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/checkout.js"></script>
+<script src="js/account.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
